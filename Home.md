@@ -5,3 +5,6 @@
 
 - 使用与运维
 
+- 性能测试
+    * [key和value分离存储性能测试](https://github.com/XimalayaCloud/xcache/wiki/Key%E5%92%8CValue%E5%88%86%E7%A6%BB%E5%AD%98%E5%82%A8%E5%90%8E%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95)
+
