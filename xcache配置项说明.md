@@ -141,8 +141,8 @@ compact-interval :
 # Threadpool Settings
 # 线程池设置
 ###################
-# [新增] 是否使用线程池模型，no表示worker线程同步执行命令，yes表示命令会丢给线程池异步执行。默认使用线程池，可以避免单个worker线
-# 程上的多个命令之间相互阻塞
+# [新增] 是否使用线程池模型，no表示worker线程同步执行命令，yes表示命令丢给线程池异步执行。默认使用线程池，
+# 可以避免单个worker线程上的多个命令之间相互阻塞
 use-thread-pool : yes
 
 # [新增] 快命令线程池大小，默认16。测试线程数设置超过16时，对QPS的提升并不明显。
@@ -194,14 +194,16 @@ zset-auto-del-threshold : 0
 # [新增] 删除方向，0表示正向删除，-1表示反向删除
 zset-auto-del-direction : 0
 
-# [新增] 一次删除多少个元素。举个例子，zset-auto-del-threshold设置为100，zset-auto-del-num设置为30，表示zset中元素到达100个
-# 时，一次性删除30个元素。
+# [新增] 一次删除多少个元素。举个例子，zset-auto-del-threshold设置为100，zset-auto-del-num设置为30，
+# 表示zset中元素到达100个时，一次性删除30个元素。
 zset-auto-del-num : 1
 
-# [新增] 执行自动删除任务的时间段，比如设置成02-05，表示只在每天的凌晨2点到5点执行删除任务，用户可以将删除任务设置在低流量的时间段。
+# [新增] 执行自动删除任务的时间段，比如设置成02-05，表示只在每天的凌晨2点到5点执行删除任务，用户可以将
+# 删除任务设置在低流量的时间段。
 zset-auto-del-cron :
 
-# [新增] 多久检测一次是否需要执行周期任务。比如zset-auto-del-interval设置成24，表示每隔24小时检测一次是否需要执行自动删除任务。
+# [新增] 多久检测一次是否需要执行周期任务。比如zset-auto-del-interval设置成24，表示每隔24小时检测一次
+# 是否需要执行自动删除任务。
 zset-auto-del-interval : 0
 
 # [新增] 删除速度因子。每删除一个key中的元素，会休眠一段时间，目的是避免磁盘IO过高，影响线上业务。
@@ -249,12 +251,12 @@ level0-slowdown-writes-trigger : 20
 # rocksdb L0层产生多少个文件触发write stop
 level0-stop-writes-trigger : 32
 
-# [新增] kv分离阈值大小，大于该值的value会存到blob文件中，小于该值的value存到sst文件中。目前只有string类型支持kv分离存储；
-# 建议value值超过512字节时，做kv分离存储。
+# [新增] kv分离阈值大小，大于该值的value会存到blob文件中，小于该值的value存到sst文件中。目前只有string
+# 类型支持kv分离存储；建议value值超过512字节时，做kv分离存储。
 min-blob-size : 65536
 
-# [新增] 限速器大小，限制flush，compact，gc同时每秒写入磁盘数据量大小，避免突发大量IO。当写入量较大时，如果触发了rocksdb的
-# 写保护，可以将该值调大。默认50M
+# [新增] 限速器大小，限制flush，compact，gc同时每秒写入磁盘数据量大小，避免突发大量IO。当写入量较大时，
+# 如果触发了rocksdb的写保护，可以将该值调大。默认50M
 rate-bytes-per-sec : 52428800
 
 # [新增] rocksdb是否写wal文件，no表示写wal文件，yes表示不写wal文件。建议不要关闭写wal
@@ -269,9 +271,10 @@ use-direct-io-for-flush-and-compaction : no
 # [新增] 定期检测系统剩余free内存周期，默认60s
 check-free-mem-interval : 60
 
-# [新增] 如果操作系统剩余free内存小于该值时，会触发全量回收操作系统cache内存，0表示不回收内存。在2.6.x内核时，发现当系统free内存
-# 较小时，写命令在申请内存时经常产生几百毫秒延时抖动，所以需要定期释放cache内存，保证有足够的free内存。3.10.x以上版本的内核不存
-# 在该问题，所以可以不用设置该参数，后期会删除该参数。
+# [新增] 如果操作系统剩余free内存小于该值时，会触发全量回收操作系统cache内存，0表示不回收内存。
+# 在2.6.x内核时，发现当系统free内存较小时，写命令在申请内存时经常产生几百毫秒延时抖动，所以需
+# 要定期释放cache内存，保证有足够的free内存。3.10.x以上版本的内核不存在该问题，所以可以不用设置
+# 该参数，后期会删除该参数。
 min-system-free-mem : 0
 
 # [新增] 设置操作系统min-free-kbytes参数，不用设置该参数。
